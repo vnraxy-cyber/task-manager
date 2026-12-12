@@ -1,0 +1,7 @@
+import { Plus, X } from 'lucide-react';
+import { PROJECTS } from '../data/tasks';
+import type { Priority, TaskDraft } from '../types';
+type Props={draft:TaskDraft;setDraft:(draft:TaskDraft)=>void;onClose:()=>void;onCreate:()=>void};
+export default function TaskModal({draft,setDraft,onClose,onCreate}:Props){
+ return <div className="modal-scrim" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}><section className="modal"><div className="modal-head"><div><span className="modal-eyebrow">A LITTLE PROGRESS ADDS UP</span><h2>Create a task</h2></div><button className="icon-btn" onClick={onClose} aria-label="Close"><X size={18}/></button></div><label>Task name<input autoFocus placeholder="What needs to get done?" value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/></label><div className="modal-grid"><label>Project<select value={draft.project} onChange={e=>setDraft({...draft,project:e.target.value})}>{PROJECTS.map(project=><option key={project}>{project}</option>)}</select></label><label>Priority<select value={draft.priority} onChange={e=>setDraft({...draft,priority:e.target.value as Priority})}><option>High</option><option>Medium</option><option>Low</option></select></label></div><label>Due date<input type="date" value={draft.due} onChange={e=>setDraft({...draft,due:e.target.value})}/></label><div className="modal-actions"><button className="cancel" onClick={onClose}>Cancel</button><button className="add-button" onClick={onCreate}><Plus size={16}/> Create task</button></div></section></div>;
+}
